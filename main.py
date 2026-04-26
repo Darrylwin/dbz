@@ -26,6 +26,7 @@ from assets.asset_loader import AssetLoader
 from rendering.aura_renderer import AuraRenderer
 from rendering.beam_renderer import BeamRenderer
 from rendering.hud_renderer import draw_hud
+from assets.audio_manager import AudioManager
 
 logging.basicConfig(
     level=logging.INFO,
@@ -79,11 +80,14 @@ def build_pipeline():
         chroma_blur=config.CHROMA_EDGE_BLUR_KERNEL,
     )
 
-    return camera, detector, recognizer, aura_renderer, beam_renderer
+    audio = AudioManager(master_volume=0.9)
+    audio.init()
+
+    return camera, detector, recognizer, aura_renderer, beam_renderer, audio
 
 
 def run():
-    camera, detector, recognizer, aura_renderer, beam_renderer = build_pipeline()
+    camera, detector, recognizer, aura_renderer, beam_renderer, audio = build_pipeline()
 
     show_debug = config.SHOW_GESTURE_DEBUG
     show_landmarks = config.SHOW_LANDMARKS
@@ -107,6 +111,9 @@ def run():
             ctx = recognizer.ctx
             charge_ratio = recognizer.charge_ratio
             beam_progress = recognizer.beam_progress
+
+            # --- Audio ---
+            audio.update(state, charge_ratio)
 
             # --- Render aura ---
             is_charged = charge_ratio >= 0.9
@@ -146,6 +153,7 @@ def run():
     finally:
         camera.release()
         detector.close()
+        audio.close()
         cv2.destroyAllWindows()
         logger.info("Application closed.")
 
