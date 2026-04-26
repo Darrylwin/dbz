@@ -50,7 +50,7 @@ def build_pipeline():
     )
 
     detector = PoseDetector(
-        model_complexity=config.POSE_MODEL_COMPLEXITY,
+        model_path=config.POSE_MODEL_PATH,
         min_detection_confidence=config.POSE_MIN_DETECTION_CONFIDENCE,
         min_tracking_confidence=config.POSE_MIN_TRACKING_CONFIDENCE,
     )

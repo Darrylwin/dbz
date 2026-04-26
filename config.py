@@ -6,7 +6,10 @@ All tunable parameters are defined here to avoid magic values in code.
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ASSETS_DIR = os.path.join(BASE_DIR, "assets")
+ASSETS_DIR = os.path.join(BASE_DIR, "assets", "videos")
+
+# MediaPipe pose landmarker model (.task file, downloaded automatically on first run)
+POSE_MODEL_PATH = os.path.join(BASE_DIR, "assets", "pose_landmarker_full.task")
 
 # --- Camera ---
 CAMERA_INDEX = 0
